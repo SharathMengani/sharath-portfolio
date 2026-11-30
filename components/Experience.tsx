@@ -102,9 +102,10 @@ export default function Experience() {
         </div>
 
         {/* ── Refined Timeline ── */}
-        <div className="space-y-12 relative before:absolute before:inset-0 before:left-8 md:before:left-1/2 before:-translate-x-px before:h-full before:w-[1px] before:bg-white/[0.08]">
+        <div className="space-y-12 relative before:absolute before:inset-0 before:left-8 md:before:left-1/2 before:-translate-x-px before:h-full before:w-[2px] before:bg-gradient-to-b before:from-indigo-500 before:via-purple-500/30 before:to-zinc-800">
           {experiences.map((exp, index) => {
             const isEven = index % 2 === 0;
+            const isCurrent = exp.period.includes("Present");
             return (
               <motion.div
                 key={exp.company}
@@ -116,37 +117,56 @@ export default function Experience() {
                   } gap-8`}
               >
                 {/* Timeline Center Node */}
-                <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-[#09090b] border border-white/20 flex items-center justify-center text-zinc-300 shadow-[0_0_12px_rgba(99,102,241,0.2)] z-20">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#09090b] border border-white/20 flex items-center justify-center text-zinc-300 shadow-[0_0_16px_rgba(99,102,241,0.3)] z-20">
+                  <span className={`w-2.5 h-2.5 rounded-full ${isCurrent ? "bg-indigo-400 animate-pulse" : "bg-zinc-400"}`} />
                 </div>
 
                 {/* Card Container */}
                 <div className="ml-16 md:ml-0 md:w-1/2 md:px-8 w-full">
-                  <div className="p-8 surface-card rounded-2xl group">
+                  <div className="p-8 premium-card rounded-2xl group transition-all duration-300 hover:border-white/20 hover:shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
                     {/* Header Meta */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-300 flex items-center gap-1.5">
-                        <FiCalendar size={12} className="text-zinc-400" />
-                        {exp.period}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-300 flex items-center gap-1.5">
+                          <FiCalendar size={12} className="text-indigo-400" />
+                          {exp.period}
+                        </span>
+                        {isCurrent && (
+                          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                            Current
+                          </span>
+                        )}
+                      </div>
                       <span className="text-xs font-mono text-zinc-500 flex items-center gap-1">
                         <FiMapPin size={12} />
                         {exp.location}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-zinc-100 group-hover:text-white transition-colors">
-                      {exp.role}
-                    </h3>
-                    <p className="text-sm font-medium text-indigo-400 mb-6">
-                      {exp.company}
-                    </p>
+                    <div className="flex items-start gap-3.5 mb-2">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs shrink-0 border ${
+                        isCurrent 
+                          ? "bg-indigo-500/10 border-indigo-500/30 text-indigo-300 shadow-[0_0_12px_rgba(99,102,241,0.2)]" 
+                          : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.15)]"
+                      }`}>
+                        {exp.company.startsWith("Chat") ? "CB" : "CE"}
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-zinc-100 group-hover:text-white transition-colors">
+                          {exp.role}
+                        </h3>
+                        <p className="text-sm font-semibold text-indigo-400">
+                          {exp.company}
+                        </p>
+                      </div>
+                    </div>
 
                     {/* Scannable Bullets */}
-                    <ul className="space-y-3 mb-6">
+                    <ul className="space-y-3 my-6">
                       {exp.bullets.map((b, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-zinc-400 text-xs sm:text-sm leading-relaxed">
-                          <FiCheckCircle size={15} className="text-zinc-500 mt-1 shrink-0" />
+                          <FiCheckCircle size={15} className="text-indigo-400/80 mt-1 shrink-0" />
                           <span>
                             <strong className="text-zinc-200 font-semibold">{b.keyword}:</strong>{" "}
                             {b.text}
@@ -160,7 +180,7 @@ export default function Experience() {
                       {exp.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900/80 border border-white/[0.06] text-zinc-400"
+                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900/80 border border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/20 transition-colors"
                         >
                           {tech}
                         </span>

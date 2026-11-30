@@ -18,6 +18,7 @@ import {
   SiVercel,
   SiNodedotjs,
   SiPostgresql,
+  SiGithubcopilot,
 } from "react-icons/si";
 import {
   FiLayout,
@@ -84,17 +85,18 @@ const skillCategories = [
     ],
   },
   {
-    title: "Performance & DevOps",
-    description: "Bundle Optimization, List Virtualization, Core Web Vitals, Git / GitHub, Vercel, Lighthouse, Node.js / PostgreSQL",
+    title: "Performance & Tools",
+    description: "Bundle Optimization, List Virtualization, Core Web Vitals, Git, GitHub, Vercel, Lighthouse, Copilot",
     icon: FiZap,
     span: "md:col-span-1",
     skills: [
       { name: "Bundle Optimization", icon: FiZap },
       { name: "List Virtualization", icon: FiZap },
-      { name: "Core Web Vitals & Lighthouse", icon: FiZap },
+      { name: "Core Web Vitals", icon: FiZap },
       { name: "Git & GitHub", icon: SiGithub },
       { name: "Vercel", icon: SiVercel },
-      { name: "Node.js / PostgreSQL", icon: SiNodedotjs },
+      { name: "Lighthouse", icon: FiZap },
+      { name: "Copilot", icon: SiGithubcopilot },
     ],
   },
 ];

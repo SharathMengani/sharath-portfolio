@@ -140,9 +140,18 @@ export default function Footer() {
           <p className="footer-copy">
             © {new Date().getFullYear()} Sharath Chandra Mengani • Senior Frontend Developer (5+ Years)
           </p>
-          <p>
-            B.Tech in Mechanical Engineering — CMR Technical Campus, JNTUH
-          </p>
+          <div className="flex items-center gap-3">
+            <span>B.Tech in Mechanical Engineering — CMR Technical Campus, JNTUH</span>
+            <span>•</span>
+            <a
+              href="/Sharath_Chandra_Mengani_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-indigo-400 hover:text-indigo-300 transition-colors"
+            >
+              Resume PDF ↗
+            </a>
+          </div>
         </div>
       </div>
     </footer>

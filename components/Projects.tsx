@@ -115,15 +115,15 @@ export default function Projects() {
         </div>
 
         {/* ── Visual Project Cards Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((project) => (
             <div
               key={project.id}
-              className="surface-card rounded-2xl flex flex-col justify-between overflow-hidden group hover:border-white/20 transition-all duration-300"
+              className="premium-card rounded-2xl flex flex-col justify-between overflow-hidden group hover:border-white/25 transition-all duration-300 hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)]"
             >
               <div>
                 {/* ── 16:9 Architectural Mockup Visual Preview Container ── */}
-                <div className="relative aspect-[16/9] w-full bg-[#0d0d10] border-b border-white/[0.08] overflow-hidden p-3.5 flex flex-col justify-between select-none">
+                <div className="relative aspect-[16/9] w-full bg-[#0d0d10] border-b border-white/[0.08] overflow-hidden p-3.5 flex flex-col justify-between select-none group-hover:bg-[#101015] transition-colors">
 
                   {/* Top Bar inside Mockup */}
                   <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400">

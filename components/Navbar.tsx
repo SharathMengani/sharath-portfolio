@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import gsap from "gsap";
-import { Menu, X } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
 
 const links = [
   { href: "#about", label: "About" },
@@ -120,15 +120,27 @@ export default function Navbar() {
         </nav>
 
         {/* desktop CTA */}
-        <a
-          href="#contact"
-          className="nav-cta hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-950 hover:bg-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4)] transition-all hover:scale-[1.02]"
-          onMouseEnter={handleCtaEnter}
-          onMouseLeave={handleCtaLeave}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
-          Get In Touch
-        </a>
+        <div className="hidden md:flex items-center gap-2.5">
+          <a
+            href="/Sharath_Chandra_Mengani_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-medium bg-zinc-900 text-zinc-300 hover:text-white border border-white/10 hover:border-white/20 transition-all shadow-sm"
+          >
+            <FileText size={13} className="text-zinc-400" />
+            <span>Resume</span>
+          </a>
+
+          <a
+            href="#contact"
+            className="nav-cta inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-950 hover:bg-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4)] transition-all hover:scale-[1.02]"
+            onMouseEnter={handleCtaEnter}
+            onMouseLeave={handleCtaLeave}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+            Get In Touch
+          </a>
+        </div>
 
         {/* mobile toggle */}
         <button
@@ -160,13 +172,24 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="mobile-link inline-flex justify-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-950 mt-2"
-          >
-            Get In Touch
-          </a>
+          <div className="flex flex-col gap-2 pt-2 border-t border-white/[0.06]">
+            <a
+              href="/Sharath_Chandra_Mengani_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-link inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-mono font-medium bg-zinc-900 text-zinc-200 border border-white/10"
+            >
+              <FileText size={14} className="text-zinc-400" />
+              <span>View Resume (PDF)</span>
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="mobile-link inline-flex justify-center px-4 py-2.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-950"
+            >
+              Get In Touch
+            </a>
+          </div>
         </div>
       </div>
     </header>

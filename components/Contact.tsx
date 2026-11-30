@@ -11,7 +11,8 @@ import {
   FiPhone,
   FiCopy,
   FiCheck,
-  FiSend
+  FiSend,
+  FiDownload
 } from "react-icons/fi";
 
 export default function Contact() {
@@ -195,13 +196,18 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
           {/* Direct Contact Column (5 cols) */}
-          <div className="lg:col-span-5 surface-card rounded-2xl p-7 flex flex-col justify-between h-full">
+          <div className="lg:col-span-5 premium-card rounded-2xl p-7 flex flex-col justify-between h-full">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <h3 className="text-base font-bold text-zinc-100">
-                  Direct Channel
-                </h3>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <h3 className="text-base font-bold text-zinc-100">
+                    Direct Channel
+                  </h3>
+                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                  Available for Hire
+                </span>
               </div>
 
               <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
@@ -316,6 +322,30 @@ export default function Contact() {
                     ↗
                   </span>
                 </a>
+
+                {/* Resume Download CTA Pill */}
+                <a
+                  href="/Sharath_Chandra_Mengani_Resume.pdf"
+                  download
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 hover:border-indigo-500/40 hover:bg-indigo-500/15 transition-all group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-300 shrink-0">
+                      <FiDownload size={15} />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono text-indigo-400 uppercase tracking-wider">
+                        Curriculum Vitae
+                      </div>
+                      <div className="text-xs sm:text-sm font-mono font-semibold text-indigo-200 group-hover:text-white transition-colors">
+                        Download Resume (PDF)
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-mono text-indigo-400 group-hover:translate-x-0.5 transition-transform">
+                    ↓
+                  </span>
+                </a>
               </div>
             </div>
 
@@ -325,7 +355,7 @@ export default function Contact() {
           </div>
 
           {/* Form Column (7 cols) */}
-          <div className="lg:col-span-7 surface-card rounded-2xl p-7 flex flex-col justify-between h-full">
+          <div className="lg:col-span-7 premium-card rounded-2xl p-7 flex flex-col justify-between h-full">
             <form onSubmit={handleSubmit} className="space-y-4 flex flex-col justify-between h-full">
 
               <div className="space-y-4">
