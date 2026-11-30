@@ -7,10 +7,12 @@ import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import BackgroundEffects from "@/components/BackgroundEffects";
+import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <BackgroundEffects />
       <Navbar />
       <Hero />
