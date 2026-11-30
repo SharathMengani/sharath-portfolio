@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import gsap from "gsap";
-import { Menu, X, FileText } from "lucide-react";
+import { FiMenu, FiX, FiFileText } from "react-icons/fi";
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "./ThemeContext";
 
 const links = [
   { href: "#about", label: "About" },
@@ -13,6 +15,8 @@ const links = [
 ];
 
 export default function Navbar() {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const navRef = useRef<HTMLElement>(null);
   const mobileRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -82,14 +86,26 @@ export default function Navbar() {
       className="fixed top-0 left-0 w-full z-50 transition-all duration-500"
       style={{
         background: scrolled
-          ? "rgba(9, 9, 11, 0.88)"
-          : "rgba(9, 9, 11, 0.60)",
+          ? isDark
+            ? "rgba(9, 9, 11, 0.88)"
+            : "rgba(250, 250, 250, 0.88)"
+          : isDark
+            ? "rgba(9, 9, 11, 0.60)"
+            : "rgba(250, 250, 250, 0.60)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
         borderBottom: scrolled
-          ? "1px solid rgba(255, 255, 255, 0.08)"
-          : "1px solid rgba(255, 255, 255, 0.04)",
-        boxShadow: scrolled ? "0 8px 32px rgba(0,0,0,0.4)" : "none",
+          ? isDark
+            ? "1px solid rgba(255, 255, 255, 0.08)"
+            : "1px solid rgba(0, 0, 0, 0.08)"
+          : isDark
+            ? "1px solid rgba(255, 255, 255, 0.04)"
+            : "1px solid rgba(0, 0, 0, 0.04)",
+        boxShadow: scrolled
+          ? isDark
+            ? "0 8px 32px rgba(0,0,0,0.4)"
+            : "0 8px 32px rgba(0,0,0,0.06)"
+          : "none",
       }}
     >
       {/* ── desktop bar ── */}
@@ -121,13 +137,15 @@ export default function Navbar() {
 
         {/* desktop CTA */}
         <div className="hidden md:flex items-center gap-2.5">
+          <ThemeToggle />
+
           <a
             href="/Sharath_Chandra_Mengani_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-medium bg-zinc-900 text-zinc-300 hover:text-white border border-white/10 hover:border-white/20 transition-all shadow-sm"
           >
-            <FileText size={13} className="text-zinc-400" />
+            <FiFileText size={13} className="text-zinc-400" />
             <span>Resume</span>
           </a>
 
@@ -142,14 +160,17 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* mobile toggle */}
-        <button
-          className="md:hidden text-zinc-300 p-2 rounded-lg bg-zinc-900 border border-white/10"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        {/* mobile actions */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <button
+            className="text-zinc-300 p-2 rounded-lg bg-zinc-900 border border-white/10"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <FiX size={18} /> : <FiMenu size={18} />}
+          </button>
+        </div>
       </div>
 
       {/* ── mobile drawer ── */}
@@ -173,13 +194,17 @@ export default function Navbar() {
             </a>
           ))}
           <div className="flex flex-col gap-2 pt-2 border-t border-white/[0.06]">
+            <div className="flex items-center justify-between py-1 text-xs font-mono text-zinc-400">
+              <span>Theme Mode</span>
+              <ThemeToggle showLabel />
+            </div>
             <a
               href="/Sharath_Chandra_Mengani_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="mobile-link inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-mono font-medium bg-zinc-900 text-zinc-200 border border-white/10"
             >
-              <FileText size={14} className="text-zinc-400" />
+              <FiFileText size={14} className="text-zinc-400" />
               <span>View Resume (PDF)</span>
             </a>
             <a
