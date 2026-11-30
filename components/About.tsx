@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { 
   FiCpu, 
   FiActivity, 
@@ -8,6 +10,10 @@ import {
   FiZap, 
   FiAward
 } from "react-icons/fi";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const stats = [
   { value: "5+", label: "Years Exp", detail: "2020 – Present", color: "text-zinc-100", dot: "bg-emerald-400" },
@@ -17,8 +23,60 @@ const stats = [
 ];
 
 export default function About() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const textRevealRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // ── Apple-style text scrub: words illuminate as you scroll ──
+      if (textRevealRef.current) {
+        const lines = textRevealRef.current.querySelectorAll(".apple-reveal-line");
+        gsap.fromTo(
+          lines,
+          { opacity: 0.2, y: 10 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.25,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: textRevealRef.current,
+              start: "top 80%",
+              end: "bottom 55%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // ── Bento Grid cards smooth scrub reveal ──
+      const cards = gsap.utils.toArray<HTMLElement>(".bento-item");
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { y: 45, opacity: 0.25, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            stagger: 0.08,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 75%",
+              end: "center 45%",
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="about" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative overflow-hidden">
+    <section ref={sectionRef} id="about" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative overflow-hidden">
       {/* ── Background Subtle Glow & Grid Accent ── */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-indigo-500/5 blur-[160px] rounded-full" />
@@ -28,8 +86,26 @@ export default function About() {
 
       <div className="max-w-6xl mx-auto relative z-10">
         
+        {/* ── Apple-Style Scrubbed Feature Statement ── */}
+        <div ref={textRevealRef} className="mb-16 max-w-4xl">
+          <p className="text-xs font-mono uppercase tracking-[0.25em] text-indigo-400 mb-3">
+            Core Engineering Philosophy
+          </p>
+          <div className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.18] space-y-1">
+            <div className="apple-reveal-line text-zinc-100 transition-colors">
+              Architected for extreme throughput.
+            </div>
+            <div className="apple-reveal-line text-zinc-400 transition-colors">
+              Engineered for sub-millisecond precision.
+            </div>
+            <div className="apple-reveal-line text-zinc-500 transition-colors">
+              Built for high-concurrency production scale.
+            </div>
+          </div>
+        </div>
+
         {/* ── Section Header ── */}
-        <div className="mb-14">
+        <div className="mb-12">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2">
             Engineering Profile
           </p>
@@ -41,17 +117,11 @@ export default function About() {
           </p>
         </div>
 
-        {/* ── Asymmetrical Bento Grid (gap-4) ── */}
+        {/* ── Asymmetrical Bento Grid (gap-4) with GSAP ScrollTrigger ── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           
           {/* Bento Card 1: Executive Narrative (Span 2) */}
-          <motion.div 
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3 }}
-            className="md:col-span-2 p-8 premium-card rounded-2xl flex flex-col justify-between"
-          >
+          <div className="bento-item md:col-span-2 p-8 premium-card rounded-2xl flex flex-col justify-between will-change-transform">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-300">
@@ -98,16 +168,10 @@ export default function About() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Bento Card 2: Monospace Metrics (Span 1) */}
-          <motion.div 
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.05 }}
-            className="p-8 premium-card rounded-2xl flex flex-col justify-between"
-          >
+          <div className="bento-item p-8 premium-card rounded-2xl flex flex-col justify-between will-change-transform">
             <div>
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-300 mb-5">
                 <FiActivity className="text-emerald-400" />
@@ -138,16 +202,10 @@ export default function About() {
               <span>Benchmarked under load</span>
               <span className="text-emerald-400 flex items-center gap-1">● Verified</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Bento Card 3: CEX & DEX Trading Terminals */}
-          <motion.div 
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-            className="p-6 premium-card rounded-2xl flex flex-col justify-between"
-          >
+          <div className="bento-item p-6 premium-card rounded-2xl flex flex-col justify-between will-change-transform">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300">
@@ -174,16 +232,10 @@ export default function About() {
               <span>React • Sockets • Canvas</span>
               <span className="text-emerald-400">60 FPS</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Bento Card 4: AI Conversational & Voice Agents */}
-          <motion.div 
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.15 }}
-            className="p-6 premium-card rounded-2xl flex flex-col justify-between"
-          >
+          <div className="bento-item p-6 premium-card rounded-2xl flex flex-col justify-between will-change-transform">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300">
@@ -210,16 +262,10 @@ export default function About() {
               <span>Next.js • STT/TTS Worklets</span>
               <span className="text-indigo-400">Bidirectional</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Bento Card 5: Embeddable Widgets & Full-Stack Extensions */}
-          <motion.div 
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: 0.2 }}
-            className="p-6 premium-card rounded-2xl flex flex-col justify-between"
-          >
+          <div className="bento-item p-6 premium-card rounded-2xl flex flex-col justify-between will-change-transform">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300">
@@ -242,7 +288,7 @@ export default function About() {
               <span>Next.js App Router • CI/CD</span>
               <span className="text-emerald-400">Isolated RBAC</span>
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>
