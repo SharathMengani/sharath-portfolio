@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   SiReact,
   SiNextdotjs,
@@ -26,6 +28,10 @@ import {
   FiShield,
   FiLayers,
 } from "react-icons/fi";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const skillCategories = [
   {
@@ -99,8 +105,42 @@ const skillCategories = [
 ];
 
 export default function Skills() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // ── Apple-style staggered float & scale up on scroll ──
+      const cards = gsap.utils.toArray<HTMLElement>(".skill-bento-card");
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          {
+            y: 45,
+            opacity: 0.25,
+            scale: 0.96,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            stagger: 0.08,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 78%",
+              end: "center 50%",
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="skills" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative overflow-hidden">
+    <section ref={sectionRef} id="skills" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative overflow-hidden">
       {/* ── Background Subtle Glow & Grid Accent ── */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-indigo-500/5 blur-[160px] rounded-full" />
@@ -124,17 +164,13 @@ export default function Skills() {
 
         {/* ── Clean Bento Matrix (3-Column Layout) ── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {skillCategories.map((cat, idx) => {
+          {skillCategories.map((cat) => {
             const CatIcon = cat.icon;
 
             return (
-              <motion.div
+              <div
                 key={cat.title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className={`p-6 surface-card rounded-2xl flex flex-col justify-between ${cat.span}`}
+                className={`skill-bento-card p-6 surface-card rounded-2xl flex flex-col justify-between hover:border-white/20 transition-all ${cat.span}`}
               >
                 <div>
                   <div className="flex items-center gap-3 mb-2">
@@ -166,7 +202,7 @@ export default function Skills() {
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

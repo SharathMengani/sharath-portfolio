@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RiArrowDownSLine } from "react-icons/ri";
 import {
   FiMail,
@@ -14,6 +16,10 @@ import {
   FiSend,
   FiDownload
 } from "react-icons/fi";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -47,6 +53,38 @@ export default function Contact() {
   ];
 
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>(".contact-card");
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          {
+            y: 50,
+            opacity: 0.25,
+            scale: 0.97,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 78%",
+              end: "center 50%",
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const copyToClipboard = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
@@ -169,7 +207,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative overflow-hidden">
+    <section ref={sectionRef} id="contact" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative overflow-hidden">
       {/* ── Background Subtle Glow & Grid Accent ── */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-indigo-500/5 blur-[160px] rounded-full" />
@@ -196,7 +234,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
           {/* Direct Contact Column (5 cols) */}
-          <div className="lg:col-span-5 premium-card rounded-2xl p-7 flex flex-col justify-between h-full">
+          <div className="contact-card lg:col-span-5 premium-card rounded-2xl p-7 flex flex-col justify-between h-full">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
@@ -355,7 +393,7 @@ export default function Contact() {
           </div>
 
           {/* Form Column (7 cols) */}
-          <div className="lg:col-span-7 premium-card rounded-2xl p-7 flex flex-col justify-between h-full">
+          <div className="contact-card lg:col-span-7 premium-card rounded-2xl p-7 flex flex-col justify-between h-full">
             <form onSubmit={handleSubmit} className="space-y-4 flex flex-col justify-between h-full">
 
               <div className="space-y-4">

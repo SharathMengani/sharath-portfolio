@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FiArrowUpRight,
   FiActivity,
@@ -12,6 +14,10 @@ import {
   FiCpu,
   FiTerminal
 } from "react-icons/fi";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const projects = [
   {
@@ -96,9 +102,45 @@ const projects = [
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // ── Apple-style 3D floating scrub on project cards ──
+      const cards = gsap.utils.toArray<HTMLElement>(".project-card");
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          {
+            y: 55,
+            opacity: 0.25,
+            rotateX: 10,
+            scale: 0.95,
+            transformPerspective: 1000,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            rotateX: 0,
+            scale: 1,
+            stagger: 0.12,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 75%",
+              end: "center 50%",
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section id="projects" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative">
+    <section ref={sectionRef} id="projects" className="py-28 px-6 bg-[#09090b] text-zinc-100 relative">
       <div className="max-w-6xl mx-auto">
 
         {/* ── Section Header ── */}
@@ -119,7 +161,8 @@ export default function Projects() {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="premium-card rounded-2xl flex flex-col justify-between overflow-hidden group hover:border-white/25 transition-all duration-300 hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)]"
+              className="project-card premium-card rounded-2xl flex flex-col justify-between overflow-hidden group hover:border-white/25 transition-all duration-300 hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)] cursor-pointer"
+              onClick={() => setSelectedProject(project)}
             >
               <div>
                 {/* ── 16:9 Architectural Mockup Visual Preview Container ── */}

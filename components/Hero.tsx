@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, type Variants } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { 
   SiReact, 
   SiNextdotjs, 
@@ -10,6 +12,10 @@ import {
   SiRedux, 
   SiTailwindcss, 
 } from "react-icons/si";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 import { 
   FiArrowRight, 
   FiTerminal, 
@@ -243,6 +249,37 @@ const settlementMachine = createSlice({
 export default function Hero() {
   const [activeTab, setActiveTab] = useState(consoleTabs[0]);
   const [copied, setCopied] = useState(false);
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const consoleRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (consoleRef.current && heroSectionRef.current) {
+        gsap.fromTo(
+          consoleRef.current,
+          {
+            rotateX: 16,
+            scale: 0.93,
+            transformPerspective: 1200,
+            transformOrigin: "center top",
+          },
+          {
+            rotateX: 0,
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: heroSectionRef.current,
+              start: "top top",
+              end: "center top",
+              scrub: 1.2,
+            },
+          }
+        );
+      }
+    }, heroSectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(activeTab.rawCode);
@@ -251,7 +288,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-36 pb-24 flex items-center justify-center bg-[#09090b] text-zinc-100 overflow-hidden px-6">
+    <section ref={heroSectionRef} className="relative pt-36 pb-24 flex items-center justify-center bg-[#09090b] text-zinc-100 overflow-hidden px-6">
       
       {/* ── Background Layers: Ambient Spotlight & Masked Dot Matrix ── */}
       <div className="absolute inset-0 pointer-events-none">
@@ -339,9 +376,9 @@ export default function Hero() {
         </motion.div>
 
         {/* ── High-Craft Interactive Engineering Console Mockup ── */}
-        <motion.div 
-          variants={fadeUp}
-          className="mb-14 premium-card rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl text-left"
+        <div
+          ref={consoleRef}
+          className="mb-14 premium-card rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl text-left will-change-transform"
         >
           {/* Console Header Bar */}
           <div className="bg-[#0c0c0f] px-4 py-3 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 select-none">
@@ -444,7 +481,7 @@ export default function Hero() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* ── Core Stack Pills (Monochrome & Refined) ── */}
         <motion.div variants={fadeUp} className="pt-8 border-t border-white/[0.06]">
