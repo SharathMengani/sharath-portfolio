@@ -17,7 +17,6 @@ import {
   FiCpu, 
   FiRadio, 
   FiCheck,
-  FiCode,
   FiDownload,
   FiCopy
 } from "react-icons/fi";

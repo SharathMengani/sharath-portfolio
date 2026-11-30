@@ -32,7 +32,7 @@ export async function POST(req: Request) {
       }
     };
     const showMobile = type === "freelance" && mobile?.trim();
-    let htmlContent = `
+    const htmlContent = `
 <div style="font-family: Arial, sans-serif; background:#05060a; padding:40px; color:#ffffff;">
   
   <div style="max-width:600px; margin:auto; background:#0b0d14; border:1px solid rgba(255,255,255,0.08); border-radius:16px; overflow:hidden;">
@@ -140,7 +140,7 @@ export async function POST(req: Request) {
     });
 
     return Response.json({ success: true });
-  } catch (error) {
+  } catch {
     return Response.json(
       { error: "Failed to send email" },
       { status: 500 }

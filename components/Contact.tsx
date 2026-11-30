@@ -121,7 +121,7 @@ export default function Contact() {
     else if (form.message.length < 10)
       newErrors.message = "Message must be at least 10 characters";
 
-    setErrors(newErrors as any);
+    setErrors({ name: "", email: "", message: "", type: "", mobile: "", ...newErrors });
     return Object.keys(newErrors).length === 0;
   };
 
@@ -158,7 +158,7 @@ export default function Contact() {
         type: "success",
         text: "Message sent successfully. I will respond to your inquiry shortly.",
       });
-    } catch (err) {
+    } catch {
       setFeedback({
         type: "error",
         text: "Failed to send message. Please reach out directly to chanduvarma57@gmail.com",
@@ -185,10 +185,10 @@ export default function Contact() {
             Initiate Contact
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-zinc-50">
-            Let's Discuss Engineering
+            Let&apos;s Discuss Engineering
           </h2>
           <p className="text-zinc-400 mt-2 max-w-xl text-sm leading-relaxed">
-            Have a senior/lead engineering opportunity, high-concurrency FinTech platform, or conversational AI roadmap? Let's connect.
+            Have a senior/lead engineering opportunity, high-concurrency FinTech platform, or conversational AI roadmap? Let&apos;s connect.
           </p>
         </div>
 

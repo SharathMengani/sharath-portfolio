@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback, useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light";
 
@@ -20,9 +20,19 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export const useTheme = () => useContext(ThemeContext);
 
+const subscribe = () => () => {};
+const getSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("portfolio-theme") as Theme | null;
+      return saved === "light" ? "light" : "dark";
+    }
+    return "dark";
+  });
   const [ripple, setRipple] = useState<{
     x: number;
     y: number;
@@ -30,14 +40,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     targetTheme: Theme;
   } | null>(null);
 
-  // Synchronize on mount
+  // Synchronize on mount and theme update
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("portfolio-theme") as Theme | null;
-      const initial: Theme = saved === "light" ? "light" : "dark";
-      setThemeState(initial);
-      document.documentElement.setAttribute("data-theme", initial);
-      if (initial === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (theme === "dark") {
         document.documentElement.classList.add("dark");
         document.documentElement.classList.remove("light");
       } else {
@@ -47,8 +54,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Fallback
     }
-    setMounted(true);
-  }, []);
+  }, [theme]);
 
   const applyTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);

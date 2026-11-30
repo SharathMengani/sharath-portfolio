@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FiBriefcase, FiCalendar, FiMapPin, FiCheckCircle } from "react-icons/fi";
+import { FiCalendar, FiMapPin, FiCheckCircle } from "react-icons/fi";
 
 const experiences = [
   {

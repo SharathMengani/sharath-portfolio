@@ -6,10 +6,7 @@ import {
   FiActivity, 
   FiLayers, 
   FiZap, 
-  FiAward,
-  FiTrendingUp,
-  FiRadio,
-  FiServer
+  FiAward
 } from "react-icons/fi";
 
 const stats = [

@@ -234,7 +234,7 @@ export default function Projects() {
                       <div className="flex items-center justify-between text-[9px] font-mono text-zinc-400 px-1 border-t border-white/[0.04] pt-1">
                         <span className="flex items-center gap-1 text-zinc-300">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                          <span>Agent #02: "Processing audio worklet stream..."</span>
+                          <span>Agent #02: &quot;Processing audio worklet stream...&quot;</span>
                         </span>
                         <span className="text-indigo-400 font-semibold shrink-0">STT: 320ms</span>
                       </div>

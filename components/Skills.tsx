@@ -13,11 +13,8 @@ import {
   SiSass,
   SiFramer,
   SiSocketdotio,
-  SiGit,
   SiGithub,
   SiVercel,
-  SiNodedotjs,
-  SiPostgresql,
   SiGithubcopilot,
 } from "react-icons/si";
 import {
