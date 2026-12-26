@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useSyncExternalStore } from "react";
+import { MotionConfig } from "framer-motion";
 
 export type Theme = "dark" | "light";
 
@@ -100,7 +101,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         ripple,
       }}
     >
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   );
 }

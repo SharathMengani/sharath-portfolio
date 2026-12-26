@@ -103,8 +103,40 @@ const projects = [
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Dialog keyboard support: Escape closes, Tab stays inside, focus returns on close.
+  useEffect(() => {
+    if (!selectedProject) return;
+    const opener = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const buttons = dialogRef.current.querySelectorAll("button");
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialogRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      opener?.focus();
+    };
+  }, [selectedProject]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       // ── Apple-style 3D floating scrub on project cards ──
       const cards = gsap.utils.toArray<HTMLElement>(".project-card");
@@ -144,7 +176,7 @@ export default function Projects() {
       <div className="max-w-6xl mx-auto">
 
         {/* ── Section Header ── */}
-        <div className="mb-14">
+        <div data-reveal className="mb-14">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2">
             Selected Works
           </p>
@@ -157,11 +189,11 @@ export default function Projects() {
         </div>
 
         {/* ── Visual Project Cards Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 [perspective:1000px]">
           {projects.map((project) => (
             <div
               key={project.id}
-              className="project-card premium-card rounded-2xl flex flex-col justify-between overflow-hidden group hover:border-white/25 transition-all duration-300 hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)] cursor-pointer"
+              className="project-card premium-card rounded-2xl flex flex-col justify-between overflow-hidden group hover:border-white/25 transition-[translate,border-color,box-shadow] duration-300 hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)] cursor-pointer"
               onClick={() => setSelectedProject(project)}
             >
               <div>
@@ -185,11 +217,11 @@ export default function Projects() {
 
                   {/* Visual Mockup Graphic */}
                   {project.previewType === "trading" && (
-                    <div className="my-auto space-y-1.5">
+                    <div className="mockup-art my-auto space-y-1.5">
                       {/* Candlestick + MA Line Graphic */}
                       <div className="relative h-14 w-full bg-[#08080a] rounded-lg border border-white/[0.04] p-1.5 overflow-hidden flex flex-col justify-between">
                         {/* Simulated Candle Wicks & Bars */}
-                        <div className="flex items-end justify-between h-9 px-1 gap-1">
+                        <div className="mockup-candles flex items-end justify-between h-9 px-1 gap-1">
                           {[
                             { h: 45, type: "bull" },
                             { h: 60, type: "bull" },
@@ -210,7 +242,7 @@ export default function Projects() {
                                   }`}
                               />
                               <span
-                                style={{ height: `${c.h}%` }}
+                                style={{ height: `${c.h}%`, animationDelay: `${i * 60}ms` }}
                                 className={`w-full rounded-[1px] ${c.type === "bull" ? "bg-emerald-400" : "bg-rose-400"
                                   }`}
                               />
@@ -228,9 +260,9 @@ export default function Projects() {
                   )}
 
                   {project.previewType === "payment" && (
-                    <div className="my-auto flex items-center justify-between gap-3 p-2 bg-[#08080a] rounded-lg border border-white/[0.04]">
+                    <div className="mockup-art my-auto flex items-center justify-between gap-3 p-2 bg-[#08080a] rounded-lg border border-white/[0.04]">
                       {/* Stylized QR Matrix */}
-                      <div className="w-12 h-12 rounded-md bg-zinc-900 border border-white/10 p-1.5 flex flex-col justify-between shrink-0 shadow-inner">
+                      <div className="mockup-qr relative overflow-hidden w-12 h-12 rounded-md bg-zinc-900 border border-white/10 p-1.5 flex flex-col justify-between shrink-0 shadow-inner">
                         <div className="flex justify-between">
                           <div className="w-2.5 h-2.5 bg-zinc-100 rounded-[2px]" />
                           <div className="w-2.5 h-2.5 bg-zinc-100 rounded-[2px]" />
@@ -261,14 +293,14 @@ export default function Projects() {
                   )}
 
                   {project.previewType === "ai" && (
-                    <div className="my-auto space-y-2 p-2 bg-[#08080a] rounded-lg border border-white/[0.04]">
+                    <div className="mockup-art my-auto space-y-2 p-2 bg-[#08080a] rounded-lg border border-white/[0.04]">
                       {/* Real-time Frequency Waveform */}
                       <div className="flex items-center justify-center gap-1 h-6">
                         {[30, 65, 20, 85, 45, 95, 70, 35, 80, 100, 55, 75, 40, 90, 60, 25, 50].map((h, i) => (
                           <span
                             key={i}
-                            style={{ height: `${h}%` }}
-                            className="w-1 rounded-full bg-indigo-400/80 transition-all duration-300"
+                            style={{ height: `${h}%`, animationDelay: `${i * 70}ms` }}
+                            className="mockup-wave w-1 rounded-full bg-indigo-400/80"
                           />
                         ))}
                       </div>
@@ -331,7 +363,7 @@ export default function Projects() {
                     >
                       <FiTerminal className="text-zinc-400" />
                       <span>View Architecture Specs</span>
-                      <FiArrowUpRight className="text-zinc-400" />
+                      <FiArrowUpRight className="text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
                   </div>
                 </div>
@@ -356,6 +388,11 @@ export default function Projects() {
 
             {/* Modal Dialog */}
             <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-dialog-title"
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
@@ -368,7 +405,7 @@ export default function Projects() {
                   <span className="text-xs font-mono text-indigo-400 block mb-1">
                     System Architecture Case Study
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-zinc-100">
+                  <h3 id="project-dialog-title" className="text-xl sm:text-2xl font-bold text-zinc-100">
                     {selectedProject.title}
                   </h3>
                   <p className="text-xs font-mono text-zinc-400 mt-0.5">

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BsGithub, BsLinkedin } from "react-icons/bs";
+import { BsGithub } from "react-icons/bs";
 import { FiMail } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 const socials = [
   { href: "https://github.com/SharathMengani", label: "GitHub", icon: BsGithub },
   { href: "mailto:chanduvarma57@gmail.com", label: "Email", icon: FiMail },
-  { href: "https://linkedin.com", label: "LinkedIn", icon: BsLinkedin },
 ];
 
 const footerLinks = [
@@ -44,6 +43,8 @@ export default function Footer() {
   };
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(footerRef);
 

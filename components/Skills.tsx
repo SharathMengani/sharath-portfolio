@@ -108,6 +108,8 @@ export default function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       // ── Apple-style staggered float & scale up on scroll ──
       const cards = gsap.utils.toArray<HTMLElement>(".skill-bento-card");
@@ -150,7 +152,7 @@ export default function Skills() {
       <div className="max-w-6xl mx-auto relative z-10">
 
         {/* ── Section Header ── */}
-        <div className="mb-14">
+        <div data-reveal className="mb-14">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2">
             Capability Matrix
           </p>
@@ -188,13 +190,14 @@ export default function Skills() {
                 </div>
 
                 {/* Inline Badges with Subtle Zinc Hover */}
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.04]">
+                <div data-reveal="group" className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.04]">
                   {cat.skills.map((skill) => {
                     const Icon = skill.icon;
                     return (
                       <div
                         key={skill.name}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-900/80 border border-white/[0.06] hover:border-white/20 hover:bg-zinc-800 transition-colors text-xs text-zinc-300 hover:text-white"
+                        tabIndex={0}
+                        className="skill-tag inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-900/80 border border-white/[0.06] hover:border-indigo-500/40 hover:bg-zinc-800 hover:-translate-y-0.5 transition-[translate,color,background-color,border-color] duration-200 text-xs text-zinc-300 hover:text-white"
                       >
                         <Icon className="text-zinc-400 text-xs shrink-0" />
                         <span className="font-mono text-[11px]">{skill.name}</span>

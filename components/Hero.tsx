@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, type Variants } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { 
@@ -26,24 +25,6 @@ import {
   FiDownload,
   FiCopy
 } from "react-icons/fi";
-
-const containerVariants: Variants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
 
 const coreTech = [
   { name: "React.js", icon: SiReact, dot: "bg-sky-400" },
@@ -253,6 +234,8 @@ export default function Hero() {
   const consoleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       if (consoleRef.current && heroSectionRef.current) {
         gsap.fromTo(
@@ -298,14 +281,11 @@ export default function Hero() {
         <div className="absolute inset-0 bg-grid-pattern opacity-20" />
       </div>
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
+      <div
         className="relative z-10 max-w-5xl w-full text-center"
       >
         {/* ── Status Kicker with Glowing Emerald Dot ── */}
-        <motion.div variants={fadeUp} className="mb-6 flex justify-center">
+        <div className="hero-in mb-6 flex justify-center">
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-white/10 text-zinc-300 text-xs font-mono shadow-[0_2px_12px_rgba(0,0,0,0.4)] glass-pill">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -315,33 +295,30 @@ export default function Hero() {
             <span className="text-zinc-600">•</span>
             <span className="text-zinc-400">Senior Frontend Developer</span>
           </div>
-        </motion.div>
+        </div>
 
         {/* ── Section Title ── */}
-        <motion.h1
-          variants={fadeUp}
+        <h1
           className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.035em] text-zinc-50 leading-[1.08] mb-6"
         >
-          Senior Frontend Developer{" "}
-          <br className="hidden sm:inline" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500">
+          <span className="hero-in block [animation-delay:80ms]">Senior Frontend Developer</span>{" "}
+          <span className="hero-in block [animation-delay:180ms] text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500">
             5+ Years of High-Scale Systems
           </span>
-        </motion.h1>
+        </h1>
 
         {/* ── Exact Resume Positioning ── */}
-        <motion.p
-          variants={fadeUp}
-          className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-normal"
+        <p
+          className="hero-in [animation-delay:300ms] text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-normal"
         >
           Engineering high-performance FinTech, Crypto, AI, and SaaS applications (2020–Present).
           Specialized in reactive architectures with <span className="text-zinc-200">React.js, Next.js (App Router, SSR/SSG), Angular, and TypeScript</span>, 
           low-latency <span className="text-zinc-200">CEX/DEX trading terminals</span>, enterprise conversational voice agent dashboards, 
           and sub-second <span className="text-zinc-200">WebSocket pipelines</span>. Expanding into full-stack workflows (<span className="text-zinc-200">Node.js, Express, PostgreSQL, CI/CD</span>).
-        </motion.p>
+        </p>
 
         {/* ── Executive CTAs ── */}
-        <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-3.5 mb-14">
+        <div className="hero-in [animation-delay:400ms] flex flex-wrap items-center justify-center gap-3.5 mb-14">
           <a
             href="/Sharath_Chandra_Mengani_Resume.pdf"
             target="_blank"
@@ -373,7 +350,7 @@ export default function Hero() {
             <FiTerminal className="text-zinc-400" />
             <span>Career Journey</span>
           </a>
-        </motion.div>
+        </div>
 
         {/* ── High-Craft Interactive Engineering Console Mockup ── */}
         <div
@@ -435,7 +412,7 @@ export default function Hero() {
             
             {/* Code Block with Rich Syntax Highlighting */}
             <div className="lg:col-span-8 overflow-x-auto">
-              <div className="font-mono text-xs leading-relaxed font-normal space-y-1">
+              <div key={activeTab.id} className="animate-tab-in font-mono text-xs leading-relaxed font-normal space-y-1">
                 {activeTab.codeLines.map((line, idx) => (
                   <div key={idx} className="flex items-start gap-4">
                     <span className="text-zinc-600 select-none text-[11px] w-5 text-right shrink-0">
@@ -484,7 +461,7 @@ export default function Hero() {
         </div>
 
         {/* ── Core Stack Pills (Monochrome & Refined) ── */}
-        <motion.div variants={fadeUp} className="pt-8 border-t border-white/[0.06]">
+        <div className="hero-in [animation-delay:500ms] pt-8 border-t border-white/[0.06]">
           <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-4">
             Production Tech Stack & Systems
           </p>
@@ -505,8 +482,8 @@ export default function Hero() {
               );
             })}
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

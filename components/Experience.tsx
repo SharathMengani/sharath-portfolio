@@ -87,6 +87,8 @@ export default function Experience() {
   const spineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       // ── Apple-style scrubbed timeline spine ──
       if (spineRef.current && containerRef.current) {
@@ -143,7 +145,7 @@ export default function Experience() {
       <div className="max-w-6xl mx-auto relative z-10">
 
         {/* ── Section Header ── */}
-        <div className="mb-20 text-center">
+        <div data-reveal className="mb-20 text-center">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2">
             Track Record
           </p>

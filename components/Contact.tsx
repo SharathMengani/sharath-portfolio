@@ -56,6 +56,8 @@ export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".contact-card");
       if (cards.length > 0) {
@@ -218,7 +220,7 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto relative z-10">
 
         {/* ── Section Header ── */}
-        <div className="mb-14">
+        <div data-reveal className="mb-14">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2">
             Initiate Contact
           </p>
@@ -399,12 +401,16 @@ export default function Contact() {
               <div className="space-y-4">
                 {/* Engagement Type Selector */}
                 <div className="relative" ref={dropdownRef}>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                  <label id="contact-type-label" htmlFor="contact-type" className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                     Engagement Nature
                   </label>
                   <button
+                    id="contact-type"
                     type="button"
+                    aria-expanded={open}
+                    aria-labelledby="contact-type-label contact-type"
                     onClick={() => setOpen(!open)}
+                    onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
                     className={`w-full flex justify-between items-center rounded-lg px-4 py-3 text-xs sm:text-sm font-mono
                       bg-[#09090b] border ${errors.type ? "border-rose-500" : "border-white/10"}
                       focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition text-zinc-200`}
@@ -441,10 +447,11 @@ export default function Contact() {
 
                 {/* Name */}
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-name" className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                     Your Name / Organization
                   </label>
                   <input
+                    id="contact-name"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
@@ -461,11 +468,12 @@ export default function Contact() {
                 {/* Mobile if freelance */}
                 {form.type === "freelance" && (
                   <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                    <label htmlFor="contact-mobile" className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                       Contact Number
                     </label>
                     <input
                       type="tel"
+                      id="contact-mobile"
                       name="mobile"
                       placeholder="10-digit mobile number"
                       value={form.mobile}
@@ -482,10 +490,11 @@ export default function Contact() {
 
                 {/* Email */}
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-email" className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                     Email Address
                   </label>
                   <input
+                    id="contact-email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
@@ -501,14 +510,16 @@ export default function Contact() {
 
                 {/* Message */}
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-message" className="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                     Requirement & Architectural Scope
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     value={form.message}
                     onChange={handleChange}
                     rows={4}
+                    maxLength={5000}
                     placeholder="Provide context regarding the project, timeline, tech stack, or engineering role..."
                     className={`w-full rounded-lg px-4 py-3 text-xs sm:text-sm font-sans
                       bg-[#09090b] border ${errors.message ? "border-rose-500" : "border-white/10"}
