@@ -47,6 +47,8 @@ export default function Navbar() {
 
   /* ── entrance animations ── */
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(navRef);
 
@@ -121,7 +123,7 @@ export default function Navbar() {
         </a>
 
         {/* desktop links */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="relative hidden md:flex items-center gap-7">
           {links.map((link) => (
             <a
               key={link.href}
@@ -133,6 +135,7 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <span aria-hidden="true" className="nav-indicator" />
         </nav>
 
         {/* desktop CTA */}
@@ -167,6 +170,7 @@ export default function Navbar() {
             className="text-zinc-300 p-2 rounded-lg bg-zinc-900 border border-white/10"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? <FiX size={18} /> : <FiMenu size={18} />}
           </button>
@@ -176,6 +180,7 @@ export default function Navbar() {
       {/* ── mobile drawer ── */}
       <div
         ref={mobileRef}
+        inert={!open}
         className="md:hidden overflow-hidden bg-[#09090b]/95 border-b border-white/10"
         style={{ height: 0, opacity: 0 }}
       >

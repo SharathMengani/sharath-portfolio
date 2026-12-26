@@ -27,6 +27,8 @@ export default function About() {
   const textRevealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const ctx = gsap.context(() => {
       // ── Apple-style text scrub: words illuminate as you scroll ──
       if (textRevealRef.current) {
@@ -105,7 +107,7 @@ export default function About() {
         </div>
 
         {/* ── Section Header ── */}
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 mb-2">
             Engineering Profile
           </p>
@@ -196,11 +198,6 @@ export default function About() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="pt-5 mt-4 border-t border-white/[0.06] text-xs text-zinc-500 font-mono flex items-center justify-between">
-              <span>Benchmarked under load</span>
-              <span className="text-emerald-400 flex items-center gap-1">● Verified</span>
             </div>
           </div>
 

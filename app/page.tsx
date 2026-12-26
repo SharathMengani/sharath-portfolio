@@ -8,11 +8,13 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import ScrollProgress from "@/components/ScrollProgress";
+import MotionEffects from "@/components/MotionEffects";
 
 export default function Home() {
   return (
     <>
       <ScrollProgress />
+      <MotionEffects />
       <BackgroundEffects />
       <Navbar />
       <Hero />

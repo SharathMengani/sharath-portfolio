@@ -1,5 +1,27 @@
 import nodemailer from "nodemailer";
 
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+// Kept in memory, so the limit is per server instance and resets on restart.
+const hits = new Map<string, number[]>();
+
+function isRateLimited(ip: string) {
+  const now = Date.now();
+  for (const [key, times] of hits) {
+    if (now - times[times.length - 1] >= WINDOW_MS) hits.delete(key);
+  }
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) return true;
+  hits.set(ip, [...recent, now]);
+  return false;
+}
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const clean = (value: unknown, max: number) =>
+  typeof value === "string" && value.length <= max ? value.trim() : "";
+
 export async function POST(req: Request) {
   try {
     if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
@@ -9,11 +31,24 @@ export async function POST(req: Request) {
         { status: 500 }
       );
     }
-    const { name, email, message, type, mobile } = await req.json();
-
-    if (!name || !email || !message || !type) {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    if (isRateLimited(ip)) {
       return Response.json(
-        { error: "All fields are required" },
+        { error: "Too many messages. Please try again later." },
+        { status: 429 }
+      );
+    }
+
+    const body = await req.json();
+    const name = clean(body.name, 100).replace(/[\r\n]+/g, " ");
+    const email = clean(body.email, 254);
+    const message = clean(body.message, 5000);
+    const type = clean(body.type, 20);
+    const mobile = clean(body.mobile, 20);
+
+    if (!name || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email) || !message || !type) {
+      return Response.json(
+        { error: "Missing or invalid fields" },
         { status: 400 }
       );
     }
@@ -40,7 +75,7 @@ export async function POST(req: Request) {
     <!-- HEADER -->
     <div style="padding:24px; background: linear-gradient(135deg,#22d3ee33,#3b82f633); text-align:center;">
       <h1 style="margin:0; font-size:22px; letter-spacing:1px;">
-        ${getSubject(name, type)}
+        ${escapeHtml(getSubject(name, type))}
       </h1>
      
     </div>
@@ -50,18 +85,18 @@ export async function POST(req: Request) {
 
       <div style="margin-bottom:20px;">
         <p style="margin:0; font-size:13px; opacity:0.6;">Name</p>
-        <p style="margin:4px 0 0; font-size:16px; font-weight:600;">${name}</p>
+        <p style="margin:4px 0 0; font-size:16px; font-weight:600;">${escapeHtml(name)}</p>
       </div>
 
       <div style="margin-bottom:20px;">
         <p style="margin:0; font-size:13px; opacity:0.6;">Email</p>
-        <p style="margin:4px 0 0; font-size:16px; font-weight:600;">${email}</p>
+        <p style="margin:4px 0 0; font-size:16px; font-weight:600;">${escapeHtml(email)}</p>
       </div>
        ${showMobile
         ? `
       <div style="margin-bottom:20px;">
         <p style="margin:0; font-size:13px; opacity:0.6;">Phone No</p>
-        <p style="margin:4px 0 0; font-size:16px; font-weight:600;">${mobile}</p>
+        <p style="margin:4px 0 0; font-size:16px; font-weight:600;">${escapeHtml(mobile)}</p>
       </div>
       `
         : ""
@@ -83,13 +118,13 @@ export async function POST(req: Request) {
           font-size:14px;
           white-space:pre-wrap;
         ">
-          ${message}
+          ${escapeHtml(message)}
         </div>
       </div>
 
       <!-- CTA -->
       <div style="text-align:center; margin-top:30px;">
-        <a href="mailto:${email}" 
+        <a href="mailto:${escapeHtml(email)}" 
           style="
             display:inline-block;
             padding:12px 20px;
